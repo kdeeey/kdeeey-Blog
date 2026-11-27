@@ -9,6 +9,18 @@ export default function CtfPage() {
 
   const cards: CtfItem[] = [
     {
+      ...t.ctf.csaw,
+      tags: [...t.ctf.csaw.tags],
+      status: "completed",
+      badgeBg: "#C084FC",
+      badgeColor: "#111111",
+      isEpic: true,
+      image: "/images/csaw-karima.jpg",
+      gallery: ["/images/csaw-team-0xuemf.jpg", "/images/csaw-0xuemf-rank.png", "/images/csaw-kdeeey-rank.png"],
+      performance: t.ctf.csaw.performance,
+      extendedDesc: t.ctf.csaw.extendedDesc,
+    },
+    {
       ...t.ctf.inpt,
       tags: [...t.ctf.inpt.tags],
       status: "completed",

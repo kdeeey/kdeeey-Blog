@@ -57,8 +57,7 @@ export interface Translation {
     title: string; teamProject: string;
     categories: { academic: string; hackathon: string; internship: string };
     items: {
-      nood: ProjectItem; malware: ProjectItem;
-      campusops: ProjectItem; satellite: ProjectItem; dgi: ProjectItem;
+      nood: ProjectItem; malware: ProjectItem; dgi: ProjectItem;
     };
   };
   internships: {
@@ -75,7 +74,7 @@ export interface Translation {
   };
   ctf: {
     title: string; online: string; local: string;
-    inpt: CtfEntry; ensi: CtfEntry; cyberApocalypse: CtfEntry; htb: CtfEntry;
+    inpt: CtfEntry; ensi: CtfEntry; cyberApocalypse: CtfEntry; htb: CtfEntry; csaw: CtfEntry;
   };
   hackathons: {
     title: string; sub: string;
@@ -128,9 +127,9 @@ export const translations: Record<Lang, Translation> = {
       catSecret: "STILL THERE? OK, A REAL SECRET: KARIMA TALKS TO ME ABOUT HER EXPLOITS BEFORE ANYONE ELSE.",
       catBubbles: [
         "HI! I'M LUCKY. I LOVE COOKING AND TAKING CARE OF KARIMA!",
-        "MEOW! KARIMA LOVES PAINTING, GUITAR, VOLUNTEERING, AND COOKING!",
+        "MEOW! KARIMA LOVES PAINTING, VOLUNTEERING, AND COOKING!",
         "PURR... MY HUMAN IS A CYBERSECURITY STUDENT. SHE FEEDS ME WELL!",
-        "LUCKY HERE! DID YOU KNOW KARIMA PLAYS GUITAR?",
+        "LUCKY HERE! DID YOU KNOW KARIMA SOLVES CTF CHALLENGES FOR FUN?",
         "HI! I'M THE REAL BOSS HERE. KARIMA JUST WORKS FOR ME.",
         "PSST... ONLINE SHE GOES BY KDEEEY!",
       ],
@@ -154,7 +153,7 @@ export const translations: Record<Lang, Translation> = {
     },
     about: {
       badgeProfile: "PLAYER PROFILE",
-      badgeLvl: "LVL 1",
+      badgeLvl: "LVL 2",
       badgeClass: "CLASS: CYBERSEC",
       badgeGuild: "GUILD: UEMF",
       bubble: "WHO AM I?",
@@ -176,15 +175,16 @@ export const translations: Record<Lang, Translation> = {
         { title: "CLOUD & INFRASTRUCTURE", items: ["Docker", "Linux CLI", "Git", "Virtual Machines"] },
         { title: "AI & MACHINE LEARNING", items: ["Hugging Face", "LLMs", "RAG", "Prompt engineering", "Basic fine-tuning", "Machine learning models"] },
         { title: "PROGRAMMING & DEVELOPMENT", items: ["Python", "C/C++", "SQL"] },
+        { title: "AREAS OF INTEREST", items: ["Active Directory attacks & defense", "Web application security"] },
       ],
     },
     portfolio: {
       questLog: "QUEST LOG",
       selectCategory: "SELECT A CATEGORY",
       rows: {
-        projects: { pre: "CRAFTED ITEMS", cat: "PROJECTS", sub: "5 ITEMS FORGED" },
+        projects: { pre: "CRAFTED ITEMS", cat: "PROJECTS", sub: "3 ITEMS FORGED" },
         internships: { pre: "SIDE QUESTS", cat: "INTERNSHIPS", sub: "2 QUESTS · SUMMER 2026" },
-        ctf: { pre: "COMPETITIVE MODE", cat: "CTF", sub: "4 QUESTS COMPLETED" },
+        ctf: { pre: "COMPETITIVE MODE", cat: "CTF", sub: "5 QUESTS COMPLETED" },
         hackathons: { pre: "BOSS BATTLES", cat: "HACKATHONS", sub: "3 BATTLES FOUGHT" },
         certificates: { pre: "ACHIEVEMENTS UNLOCKED", cat: "CERTIFICATES", sub: "3 UNLOCKED · 1 IN PREPARATION" },
         htb: { pre: "TRAINING GROUNDS", cat: "LABS", sub: "WRITEUPS COMING SOON" },
@@ -204,16 +204,6 @@ export const translations: Record<Lang, Translation> = {
           title: "MALWARE FEATURES EXTRACTION",
           desc: "C++ tool that extracts Windows PE file features for machine-learning-based malware detection.",
           tags: ["C++", "Windows PE", "Malware Analysis"],
-        },
-        campusops: {
-          title: "CAMPUSOPS",
-          desc: "Campus management platform featuring role-based access control, attendance management, and academic services.",
-          tags: ["TypeScript", "fork · team"],
-        },
-        satellite: {
-          title: "SATELLITE PROTECTION (ASTRAEA)",
-          desc: "AI-based cyberattack detection system for satellites using Isolation Forest and LSTM models.",
-          tags: ["Python", "Machine Learning", "fork · team"],
         },
         dgi: {
           title: "PUBLIC PROCUREMENT ANALYSIS & ANOMALY DETECTION",
@@ -253,6 +243,19 @@ export const translations: Record<Lang, Translation> = {
       title: "COMPETITIVE MODE · CTF",
       online: "ONLINE CTFs",
       local: "LOCAL CTFs",
+      csaw: {
+        title: "CSAW'26 INTERNATIONAL FINALS",
+        xp: "+1,000 XP",
+        desc: "Qualified for the CSAW'26 International Finals as part of 0xUEMF, representing our university on an international cybersecurity stage. Competing in Abu Dhabi 🇦🇪, we achieved 4th place in MENA and 9th worldwide, with the finals hosted at New York University Abu Dhabi (NYUAD).",
+        tags: ["INTERNATIONAL FINALS", "TEAM PLAY", "ABU DHABI", "NYUAD"],
+        performance: {
+          rank: "MENA RANK: #4",
+          solved: "WORLD RANK: #9",
+          score: "HOST: NYUAD",
+          team: "TEAM: 0xUEMF",
+        },
+        extendedDesc: "A milestone that reflects teamwork, dedication, and the drive to push beyond limits.",
+      },
       inpt: {
         title: "INPT CTF", xp: "+250 XP",
         desc: "Challenges across web security, cryptography, reverse engineering, forensics, and OSINT.",
@@ -367,9 +370,9 @@ export const translations: Record<Lang, Translation> = {
       catSecret: "TOUJOURS LÀ? OK, UN VRAI SECRET: KARIMA ME PARLE DE SES EXPLOITS AVANT TOUT LE MONDE.",
       catBubbles: [
         "SALUT! MOI C'EST LUCKY. J'ADORE CUISINER ET PRENDRE SOIN DE KARIMA!",
-        "MIAOU! KARIMA AIME LA PEINTURE, LA GUITARE, LE BÉNÉVOLAT ET LA CUISINE!",
+        "MIAOU! KARIMA AIME LA PEINTURE, LE BÉNÉVOLAT ET LA CUISINE!",
         "RONRON... MON HUMAINE ÉTUDIE LA CYBERSÉCURITÉ. ELLE ME NOURRIT BIEN!",
-        "C'EST LUCKY! TU SAVAIS QUE KARIMA JOUE DE LA GUITARE?",
+        "C'EST LUCKY! TU SAVAIS QUE KARIMA RÉSOUT DES CHALLENGES CTF POUR LE PLAISIR?",
         "SALUT! LE VRAI BOSS ICI C'EST MOI. KARIMA TRAVAILLE POUR MOI.",
         "PSST... EN LIGNE, ELLE S'APPELLE KDEEEY!",
       ],
@@ -393,7 +396,7 @@ export const translations: Record<Lang, Translation> = {
     },
     about: {
       badgeProfile: "PROFIL JOUEUR",
-      badgeLvl: "NIV 1",
+      badgeLvl: "NIV 2",
       badgeClass: "CLASSE: CYBERSEC",
       badgeGuild: "GUILDE: UEMF",
       bubble: "QUI SUIS-JE?",
@@ -415,15 +418,16 @@ export const translations: Record<Lang, Translation> = {
         { title: "CLOUD & INFRASTRUCTURE", items: ["Docker", "CLI Linux", "Git", "Machines virtuelles"] },
         { title: "IA & MACHINE LEARNING", items: ["Hugging Face", "LLMs", "RAG", "Prompt engineering", "Fine-tuning de base", "Modèles de machine learning"] },
         { title: "PROGRAMMATION & DEV", items: ["Python", "C/C++", "SQL"] },
+        { title: "CENTRES D'INTÉRÊT", items: ["Attaque & défense Active Directory", "Sécurité des applications web"] },
       ],
     },
     portfolio: {
       questLog: "JOURNAL DE QUÊTES",
       selectCategory: "SÉLECTIONNER UNE CATÉGORIE",
       rows: {
-        projects: { pre: "OBJETS FABRIQUÉS", cat: "PROJETS", sub: "5 OBJETS FORGÉS" },
+        projects: { pre: "OBJETS FABRIQUÉS", cat: "PROJETS", sub: "3 OBJETS FORGÉS" },
         internships: { pre: "QUÊTES ANNEXES", cat: "STAGES", sub: "2 QUÊTES · ÉTÉ 2026" },
-        ctf: { pre: "MODE COMPÉTITIF", cat: "CTF", sub: "4 QUÊTES TERMINÉES" },
+        ctf: { pre: "MODE COMPÉTITIF", cat: "CTF", sub: "5 QUÊTES TERMINÉES" },
         hackathons: { pre: "COMBATS DE BOSS", cat: "HACKATHONS", sub: "3 COMBATS MENÉS" },
         certificates: { pre: "SUCCÈS DÉBLOQUÉS", cat: "CERTIFICATS", sub: "3 DÉBLOQUÉS · 1 EN PRÉPARATION" },
         htb: { pre: "TERRAINS D'ENTRAÎNEMENT", cat: "LABS", sub: "WRITEUPS BIENTÔT" },
@@ -443,16 +447,6 @@ export const translations: Record<Lang, Translation> = {
           title: "EXTRACTION DE CARACTÉRISTIQUES MALWARE",
           desc: "Outil C++ d'extraction de caractéristiques de fichiers Windows PE pour la détection de malwares par machine learning.",
           tags: ["C++", "Windows PE", "Analyse de Malware"],
-        },
-        campusops: {
-          title: "CAMPUSOPS",
-          desc: "Plateforme de gestion de campus avec contrôle d'accès par rôles, gestion des présences et services académiques.",
-          tags: ["TypeScript", "fork · équipe"],
-        },
-        satellite: {
-          title: "PROTECTION SATELLITE (ASTRAEA)",
-          desc: "Système de détection de cyberattaques par IA pour satellites utilisant Isolation Forest et des modèles LSTM.",
-          tags: ["Python", "Machine Learning", "fork · équipe"],
         },
         dgi: {
           title: "ANALYSE DES MARCHÉS PUBLICS & DÉTECTION D'ANOMALIES",
@@ -492,6 +486,19 @@ export const translations: Record<Lang, Translation> = {
       title: "MODE COMPÉTITIF · CTF",
       online: "CTF EN LIGNE",
       local: "CTF LOCAUX",
+      csaw: {
+        title: "FINALE INTERNATIONALE CSAW'26",
+        xp: "+1 000 XP",
+        desc: "Qualifiée pour la finale internationale CSAW'26 avec l'équipe 0xUEMF, représentant notre université sur la scène internationale de la cybersécurité. En compétition à Abu Dhabi 🇦🇪, nous avons obtenu la 4e place MENA et la 9e place mondiale, la finale étant accueillie par New York University Abu Dhabi (NYUAD).",
+        tags: ["FINALE INTERNATIONALE", "JEU D'ÉQUIPE", "ABU DHABI", "NYUAD"],
+        performance: {
+          rank: "RANG MENA: #4",
+          solved: "RANG MONDIAL: #9",
+          score: "HÔTE: NYUAD",
+          team: "ÉQUIPE: 0xUEMF",
+        },
+        extendedDesc: "Une étape qui reflète l'esprit d'équipe, la détermination et l'envie de repousser ses limites.",
+      },
       inpt: {
         title: "INPT CTF", xp: "+250 XP",
         desc: "Défis en sécurité web, cryptographie, rétro-ingénierie, forensique et OSINT.",
@@ -613,8 +620,6 @@ export const links = {
   repos: {
     nood: "https://github.com/kdeeey/NOOD-",
     malware: "https://github.com/kdeeey/malware-features-extraction",
-    campusops: "https://github.com/kdeeey/CampusOps-",
-    satellite: "https://github.com/kdeeey/satellite-protection",
     rag: "https://github.com/kdeeey/damn-vulnerable-rag",
     dgi: "https://github.com/kdeeey/public-procurement-intelligence",
   },

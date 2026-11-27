@@ -28,11 +28,6 @@ export default function ProjectsPage() {
           <CategoryHeader label={cats.academic} />
           <CardGrid>
             <ProjectCard
-              item={{ ...items.campusops, tags: [...items.campusops.tags], repo: links.repos.campusops, team: true }}
-              image="/compusops.jpeg"
-              imageAlt="CampusOps"
-            />
-            <ProjectCard
               item={{ ...items.malware, tags: [...items.malware.tags], repo: links.repos.malware }}
               image="/malware-icon-1024x569.jpg"
               imageAlt="Malware Features Extraction"
@@ -46,11 +41,6 @@ export default function ProjectsPage() {
               item={{ ...items.nood, tags: [...items.nood.tags], repo: links.repos.nood, team: true }}
               image="/NOOD.jpeg"
               imageAlt="NOOD"
-            />
-            <ProjectCard
-              item={{ ...items.satellite, tags: [...items.satellite.tags], repo: links.repos.satellite, team: true }}
-              image="/satelite.png"
-              imageAlt="Satellite Protection"
             />
           </CardGrid>
         </div>

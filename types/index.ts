@@ -5,7 +5,7 @@ export type CharacterAnim = "idle" | "walk" | "slash";
 export interface ProjectItem { title: string; desc: string; tags: string[]; repo?: string; live?: string; team?: boolean; }
 export interface CtfItem {
   title: string; xp: string; status: "completed" | "inProgress"; desc: string; tags: string[];
-  badgeBg: string; badgeColor: string; image?: string; imageContain?: boolean;
+  badgeBg: string; badgeColor: string; image?: string; imageContain?: boolean; gallery?: string[];
   isEpic?: boolean;
   performance?: { rank: string; solved: string; score: string; team: string; };
   categories?: string[];

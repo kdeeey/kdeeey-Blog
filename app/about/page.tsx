@@ -72,7 +72,7 @@ export default function AboutPage() {
               <div className="h-1 bg-ink mt-3" />
             </div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-3.5 font-pixel text-[9px] leading-[1.8] text-ink">
-              <div>{t.about.lvl + ": "}<span className="text-purple">1</span></div>
+              <div>{t.about.lvl + ": "}<span className="text-purple">2</span></div>
               <div>{t.about.age + ": "}<span className="text-purple">22</span></div>
               <div>{t.about.clazz + ": "}<span className="text-folderblue">CYBERSEC</span></div>
               <div>{t.about.guild + ": "}<span className="text-folderred">UEMF</span></div>
