@@ -2,91 +2,113 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[a4paper,top=1.0cm,bottom=1.0cm,left=1.4cm,right=1.4cm]{geometry}
-\usepackage{xcolor}
+\usepackage[a4paper,top=0.8cm,bottom=0.8cm,left=1.25cm,right=1.25cm]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{fontawesome5}
 \usepackage[hidelinks]{hyperref}
 
-\definecolor{navy}{RGB}{36,62,99}
-\definecolor{linkblue}{RGB}{70,100,150}
-
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{1pt}
-\linespread{1.03}\selectfont
+\setlength{\parskip}{0pt}
 
-\titleformat{\section}{\large\color{navy}}{}{0em}{}[\vspace{-0.75em}\color{navy}\rule{\linewidth}{0.5pt}]
-\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titleformat{\section}{\normalsize\scshape}{}{0em}{}[\vspace{-0.7em}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
 
-\setlist[itemize]{leftmargin=1.2em,topsep=2pt,itemsep=1.5pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.1em,topsep=1.5pt,itemsep=1.5pt,parsep=0pt}
 
-% \entry{Title}{Right}{Subtitle}
-\newcommand{\entry}[3]{\textbf{#1}\hfill\textit{\small #2}\\#3\par}
-\newcommand{\lnk}[2]{\href{#1}{\color{linkblue}#2}}
+% Indented body block under each section rule. A single-item list is used so
+% that nested itemize environments inherit the indent instead of resetting it.
+\newenvironment{cvblock}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.1em}\setlength{\rightmargin}{0pt}%
+    \setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}\setlength{\itemsep}{0pt}%
+  }\item[]\relax
+}{\end{list}}
+
+% \cventry{Organization}{Location}{Role / detail}{Date}
+\newcommand{\cventry}[4]{\textbf{#1}\hfill #2\\\textit{#3}\hfill\textit{\small #4}\par}
+\newcommand{\gap}{\vspace{3pt}}
 
 \begin{document}
 
 \begin{center}
-  {\LARGE\color{navy} KARIMA ED DAHHAK}\\[3pt]
+  {\LARGE\bfseries Karima Ed Dahhak}\\[4pt]
   \small
-  \faPhone\ +212 771 493 177 \quad|\quad
-  \faEnvelope\ \lnk{mailto:karima.eddahhak@eidia.ueuromed.org}{karima.eddahhak@eidia.ueuromed.org} \quad|\quad
-  \faLinkedin\ \lnk{https://www.linkedin.com/in/karima-ed-dahhak-8708461a9/}{LinkedIn} \quad|\quad
-  \faGithub\ \lnk{https://github.com/kdeeey}{GitHub} \quad|\quad
-  \faMapMarker*\ Fes, Morocco\\[1pt]
-  {\color{linkblue}Engineering Student -- Cybersecurity \& AI Systems}
+  \faPhone\ +212 771 493 177 \ $|$ \
+  \faEnvelope\ \href{mailto:karima.eddahhak@eidia.ueuromed.org}{karima.eddahhak@eidia.ueuromed.org} \ $|$ \
+  \faLinkedin\ \href{https://www.linkedin.com/in/karima-ed-dahhak-8708461a9/}{LinkedIn} \ $|$ \
+  \faGithub\ \href{https://github.com/kdeeey}{GitHub} \ $|$ \
+  \faGlobe\ \href{https://kdeeey-blog.vercel.app}{Website} \ $|$ \
+  \faMapMarker*\ Fes, Morocco
 \end{center}
 
-\section{Profile}
-Engineering student at UEMF with a foundation in \textbf{cybersecurity}, \textbf{AI-driven systems}, and \textbf{data analysis}. Experienced in multidisciplinary projects combining \textbf{machine learning} and \textbf{real-time systems}. Interested in AI, autonomous systems, and cybersecurity, with strong motivation for international research-driven environments.
+\section{Research Interests}
+\begin{cvblock}
+Systems and protocol security, AI/agentic-system security, and machine learning. Current focus: runtime attestation of LLM tool-use protocols, adversarial evaluation of retrieval-augmented systems, and anomaly detection over large administrative datasets.
+\end{cvblock}
 
-\section{Education}
-\entry{Engineering Degree in Cybersecurity}{2025 -- Expected 2028}{Euro-Mediterranean University of Fes (UEMF) -- Fes, Morocco}
-\entry{Preparatory Classes in Digital Engineering}{2023 -- 2025}{Euro-Mediterranean University of Fes (UEMF) -- Fes, Morocco}
+\section{Academic Education}
+\begin{cvblock}
+\cventry{Euro-Mediterranean University of Fes (UEMF)}{Fes, Morocco}{Engineering Degree in Cybersecurity; Honors (GPA $\approx$ 3.5/4.0)}{Sep 2025 -- Expected 2028}
+\gap
+\cventry{Euro-Mediterranean University of Fes (UEMF)}{Fes, Morocco}{Preparatory Classes in Digital Engineering}{Sep 2023 -- Jun 2025}
+\end{cvblock}
 
-\section{Experience}
-\textbf{AI \& Cybersecurity Engineering Intern} -- Direction Générale des Impôts (DGI), Rabat\hfill\textit{\small August 2026}
+\section{Professional Experience}
+\begin{cvblock}
+\cventry{General Directorate of Taxes (DGI)}{Rabat, Morocco}{AI \& Cybersecurity Engineering Intern}{Aug 2026, Full-time}
 \begin{itemize}
-  \item Built an end-to-end \textbf{public procurement analysis pipeline}: web scraping, \textbf{PDF/OCR}, \textbf{PySpark}, \textbf{PostgreSQL}
-  \item Detected unusual procurement patterns for \textbf{tax-risk assessment} with \textbf{Isolation Forest} and \textbf{SHAP}
-  \item Exposed results through a \textbf{FastAPI} service and a \lnk{https://public-procurement-intelligence.streamlit.app/}{deployed \textbf{Streamlit} dashboard}
+  \item Designed an end-to-end \textbf{PySpark} pipeline over Moroccan public procurement records: automated scraping, \textbf{PDF/OCR} extraction, schema normalization, and \textbf{PostgreSQL} storage.
+  \item Applied \textbf{Isolation Forest} for unsupervised detection of irregular procurement patterns supporting tax-risk triage.
+  \item Used \textbf{SHAP} to attribute each flagged contract to its driving features, making model decisions auditable by non-ML domain analysts; delivered via \textbf{FastAPI} and a \href{https://public-procurement-intelligence.streamlit.app/}{deployed \textbf{Streamlit} dashboard}.
 \end{itemize}
-\textbf{Offensive Security Intern} -- 1337 Khouribga\hfill\textit{\small Summer 2026}
+\gap
+\cventry{1337 Khouribga}{Khouribga, Morocco}{Offensive Security Intern}{Summer 2026, Full-time}
 \begin{itemize}
-  \item Built and attacked an \textbf{Active Directory} lab (\textbf{Windows Server}, \textbf{Kali}): \textbf{Kerberoasting} attack chain + writeup
-  \item Developed \lnk{https://github.com/kdeeey/damn-vulnerable-rag}{\textbf{Damn Vulnerable RAG}}, a deliberately vulnerable RAG assistant (\textbf{Ollama}, \textbf{ChromaDB}, \textbf{Streamlit}) to study \textbf{prompt injection} attacks and defenses
-  \item Analyzed network traffic with \textbf{Wireshark} and wrote supporting tooling in \textbf{Python}
+  \item Built \href{https://github.com/kdeeey/damn-vulnerable-rag}{\textbf{Damn Vulnerable RAG}} (\textbf{Ollama}, \textbf{ChromaDB}, \textbf{Streamlit}), a deliberately vulnerable retrieval-augmented assistant serving as a controlled testbed for \textbf{prompt-injection} attacks and candidate mitigations.
+  \item Constructed and attacked an \textbf{Active Directory} lab (\textbf{Windows Server}, \textbf{Kali Linux}): full \textbf{Kerberoasting} chain from SPN enumeration to offline credential recovery, documented as a reproducible writeup.
+  \item Characterized attack traffic with \textbf{Wireshark} and automated analysis tooling in \textbf{Python}.
 \end{itemize}
+\end{cvblock}
 
-\section{CTF Competitions}
-\textbf{CSAW'26 CTF Finals (NYUAD)} -- \textbf{4th MENA}, \textbf{9th worldwide} (12--14 Nov 2026)\hfill\textit{\small Team 0xUEMF}\par
-\textbf{HTB Cyber Apocalypse 2026} -- Ranked \textbf{66th of 6,744 teams}, \textbf{136/136 challenges} solved\hfill\textit{\small Team 0xUEMF}\par
-\textbf{Securinets CTF 2026} -- \textbf{Qualified for the Finals} (Tunis, 12--13 Dec 2026) -- \#7 MENA\hfill\textit{\small Team 0xUEMF}\par
-
-\section{Projects}
-\entry{NOOD -- AI-Powered Public Speaking Coach}{Hack'Days Hackathon (UEMF)}{}
-\vspace{-\baselineskip}
+\section{Research \& Technical Projects}
+\begin{cvblock}
+\textbf{Runtime Conformance Attestation for MCP Servers}\hfill Research Proposal / Topic Justification\\
+\textit{Systems \& Protocol Security -- co-authored with Y. Beqqache}\hfill\textit{\small Nov 2026}
 \begin{itemize}
-  \item Developed \textbf{multi-modal AI system} analyzing speech, body language, and content using \textbf{Python} (\textbf{MediaPipe}, \textbf{SpeechBrain}, \textbf{Librosa})
-  \item Built cross-platform desktop application using \textbf{Electron}, \textbf{React}, and \textbf{TypeScript}
-  \item Designed scoring system combining voice (40\%), body language (30\%), and content analysis (30\%)
+  \item \textbf{Literature \& Threat Analysis.} Surveyed 15 recent works and 2025--2026 security incidents (\texttt{postmark-mcp}, CVE-2025-6514) to identify a gap between static \textbf{MCP} description scanning/hashing and runtime tool behavior.
+  \item \textbf{Problem Formulation.} Defined behavioral conformance $C(D,B)$ between natural-language tool declarations / JSON schemas and runtime execution, modeling three failure modes (post-install rug pulls, non-conforming releases, and benign semantic drift).
+  \item \textbf{Research Design.} Proposed a gateway-based runtime verification framework (invariant extraction, canary probing, and drift analysis) and structured four falsifiable research questions (RQ1--RQ4) with baseline metrics for future implementation.
 \end{itemize}
+\gap
+\cventry{NOOD -- Multi-Modal Public Speaking Coach}{Fes, Morocco}{Hack'Days Hackathon, UEMF}{Apr 2026}
+\begin{itemize}
+  \item Fused speech, prosody, and body-language signals (\textbf{MediaPipe}, \textbf{SpeechBrain}, \textbf{Librosa}) into a composite score weighting voice 40\%, body language 30\%, and content 30\%.
+  \item Delivered as a cross-platform desktop application (\textbf{Electron}, \textbf{React}, \textbf{TypeScript}).
+\end{itemize}
+\end{cvblock}
+
+\section{Achievements -- Competitive Security}
+\begin{cvblock}
+\textbf{CSAW'26 CTF International Finals} -- 4th place MENA, 9th worldwide\hfill\textit{\small Team 0xUEMF $\cdot$ NYUAD, Nov 2026}\\
+\textbf{HTB Cyber Apocalypse 2026} -- 66th of 6,744 teams\hfill\textit{\small Team 0xUEMF $\cdot$ Online, 2026}\\
+\textbf{Securinets CTF 2026} -- qualified for the Finals, 7th MENA\hfill\textit{\small Team 0xUEMF $\cdot$ Qualified Nov 2026 (Finals: Dec 2026)}
+\end{cvblock}
 
 \section{Skills}
+\begin{cvblock}
 \textbf{Programming:} Python, C/C++, SQL\\
-\textbf{AI \& Machine Learning:} Hugging Face, LLMs, RAG, prompt engineering, basic fine-tuning\\
-\textbf{Cybersecurity:} Offensive security fundamentals, network scanning, attack simulation\\
-\textbf{Systems \& Tools:} Linux CLI, Git, Docker, Virtual Machines\\
-\textbf{Languages:} Arabic (Native), French (B2), English (B2)
+\textbf{AI \& Machine Learning:} Hugging Face, LLMs, RAG, prompt engineering, Isolation Forest, SHAP, basic fine-tuning\\
+\textbf{Cybersecurity:} Offensive security fundamentals, Active Directory attacks, web application security, network scanning\\
+\textbf{Infrastructure \& Tools:} PySpark, PostgreSQL, FastAPI, Docker, Linux, Git, Wireshark, virtual machines\\
+\textbf{Languages:} Arabic (native), French (B2), English (B2)
+\end{cvblock}
 
-\section{Certifications \& Training}
-\textbf{AWS Cloud Practitioner Essentials} -- Amazon Web Services (AWS)\hfill\textit{\small April 2026}
-
-\section{Extracurricular Activities}
-\textbf{SparkSec Cybersecurity Club -- Member:} cybersecurity workshops and hands-on labs\hfill\textit{\small 2024 -- Present}\\
-\textbf{Rotaract Club -- Member:} community service projects, leadership development\hfill\textit{\small 2023 -- Present}\\
-\textbf{Jeunes Bénévoles Association -- Volunteer:} social initiatives and community support\hfill\textit{\small 2023 -- Present}
+\section{Certifications}
+\begin{cvblock}
+\textbf{AWS Cloud Practitioner Essentials} -- Amazon Web Services\hfill\textit{\small Apr 2026}
+\end{cvblock}
 
 \end{document}
